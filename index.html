@@ -1467,27 +1467,54 @@ margin-top: 24px;
 }
 .caption-line { font-size: 11px; color: #64748b; margin-top: 10px; font-style: italic; }
 .empty { text-align: center; color: #64748b; font-size: 14px; padding: 16px; }
+.lang-switch { display: inline-flex; border-radius: 999px; overflow: hidden; border: 1px solid #b3b3b3; }
+.lang-switch button { border: none; background: #d9d9d9; color: #4d4d4d; font-size: 12px; font-weight: 700; padding: 5px 10px; cursor: pointer; font-family: inherit; }
+.lang-switch button.active { background: #cc0022; color: #ffffff; }
+.lang-switch button:focus-visible { outline: 3px solid #93c5fd; }
+.login-lang { position: absolute; top: 16px; right: 16px; }
+.podium-card { border-top: 3px solid #cc0022; background: #ffffff; }
+.podium { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: end; margin-top: 8px; }
+.pod-col { text-align: center; border-radius: 8px 8px 0 0; padding: 10px 6px; background: #f4f4f4; transition: height 0.6s ease; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.pod-col.p1 { height: 190px; }
+.pod-col.p2 { height: 150px; }
+.pod-col.p3 { height: 120px; }
+.pod-col.me { background: #fdeef0; }
+.pod-medal { width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+.pod-medal.red { background: #cc0022; }
+.pod-medal.black { background: #0c0c0c; }
+.pod-name { font-weight: 700; font-size: 13px; color: #0c0c0c; }
+.pod-area { font-size: 11px; color: #4d4d4d; }
+.pod-pts { font-size: 13px; font-weight: 700; color: #0c0c0c; margin-top: 4px; }
+.pod-you { display: inline-block; font-size: 10px; font-weight: 700; background: #cc0022; color: #fff; border-radius: 999px; padding: 1px 7px; margin-top: 4px; }
+.pod-col.pop { animation: podPop 0.9s ease; }
+@keyframes podPop { 0% { transform: scale(0.96); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.pod-note { font-size: 11px; color: #4d4d4d; margin-top: 10px; text-align: center; }
+@media (max-width: 480px) { .pod-col.p1 { height: 150px; } .pod-col.p2 { height: 120px; } .pod-col.p3 { height: 100px; } .pod-name { font-size: 11px; } }
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
-<section id="login-screen" aria-label="Sign in to platform">
+<section id="login-screen" aria-label="Sign in to platform" style="position:relative;">
+<div class="lang-switch login-lang" role="group" aria-label="Language">
+<button type="button" data-lang="en" class="active">EN</button>
+<button type="button" data-lang="pt">PT</button>
+</div>
 <div class="login-card">
 <div class="logo-text">HITACHI</div>
 <div class="red-divider"></div>
-<h1 class="login-title">SMGO Missions</h1>
-<p class="login-sub">Engagement platform for adoption of the new software</p>
+<h1 class="login-title" data-i18n="loginTitle">SMGO Missions</h1>
+<p class="login-sub" data-i18n="loginSub">Engagement platform for adoption of the new software</p>
 <form id="login-form" novalidate>
-<div id="login-error" class="login-error hidden" role="alert">Invalid username or password. Check your details and try again.</div>
-<label class="field-label" for="login-user">Username</label>
-<input class="field-input" id="login-user" type="text" autocomplete="username" placeholder="Your corporate username">
-<label class="field-label" for="login-pass">Password</label>
-<input class="field-input" id="login-pass" type="password" autocomplete="current-password" placeholder="Your password">
-<button class="btn-primary" type="submit">Sign in</button>
+<div id="login-error" class="login-error hidden" role="alert" data-i18n="loginError">Invalid username or password. Check your details and try again.</div>
+<label class="field-label" for="login-user" data-i18n="username">Username</label>
+<input class="field-input" id="login-user" type="text" autocomplete="username" placeholder="">
+<label class="field-label" for="login-pass" data-i18n="password">Password</label>
+<input class="field-input" id="login-pass" type="password" autocomplete="current-password" placeholder="">
+<button class="btn-primary" type="submit" data-i18n="signIn">Sign in</button>
 </form>
-<button class="autofill-link" id="autofill-btn" type="button">Autofill demo credentials</button>
-<p class="login-hint">Demo: use the user CaioSoldi and the password HitachiSMGO</p>
+<button class="autofill-link" id="autofill-btn" type="button" data-i18n="autofill">Autofill demo credentials</button>
+<p class="login-hint" data-i18n="loginHint">Demo: use the user CaioSoldi and the password HitachiSMGO</p>
 </div>
 </section>
 
@@ -1503,7 +1530,7 @@ margin-top: 24px;
 <div class="avatar">CS</div>
 <div>
 <div class="header-name">Caio Soldi</div>
-<div class="header-legend">Marketing, SPTrans</div>
+<div class="header-legend" data-i18n="areaLegend">Marketing, SPTrans</div>
 <div class="header-stats">
 <span class="chip" id="hdr-level">Practitioner</span>
 <span class="chip amber" id="hdr-points">320 points</span>
@@ -1511,15 +1538,19 @@ margin-top: 24px;
 </div>
 </div>
 <div class="header-right">
-<button class="icon-btn" id="bell-btn" aria-label="Notifications" type="button">
+<div class="lang-switch" role="group" aria-label="Language">
+<button type="button" data-lang="en" class="active">EN</button>
+<button type="button" data-lang="pt">PT</button>
+</div>
+<button class="icon-btn" id="bell-btn" data-i18n-aria="notifications" aria-label="Notifications" type="button">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
 <span class="bell-badge" id="bell-count">3</span>
 </button>
-<button class="icon-btn" id="menu-btn" aria-label="User menu" type="button">
+<button class="icon-btn" id="menu-btn" data-i18n-aria="userMenu" aria-label="User menu" type="button">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
 </button>
 <div class="menu-dropdown hidden" id="user-menu">
-<button type="button" id="logout-btn">Sign out</button>
+<button type="button" id="logout-btn" data-i18n="signOut">Sign out</button>
 </div>
 </div>
 </div>
@@ -1528,19 +1559,19 @@ margin-top: 24px;
 <div class="layout">
 <aside class="sidebar" aria-label="Main navigation">
 <button class="nav-item active" data-tab="inicio" type="button">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> <span data-i18n="tabHome">Home</span>
 </button>
 <button class="nav-item" data-tab="missoes" type="button">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Missions
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> <span data-i18n="tabMissions">Missions</span>
 </button>
 <button class="nav-item" data-tab="ranking" type="button">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 4h3v2a3 3 0 0 1-3 3"/><path d="M7 4H4v2a3 3 0 0 0 3 3"/></svg> Ranking
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 4h3v2a3 3 0 0 1-3 3"/><path d="M7 4H4v2a3 3 0 0 0 3 3"/></svg> <span data-i18n="tabRanking">Ranking</span>
 </button>
 <button class="nav-item" data-tab="duvidas" type="button">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Q&amp;A
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span data-i18n="tabQa">Q&amp;A</span>
 </button>
 <button class="nav-item" data-tab="notificacoes" type="button">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> Notifications
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> <span data-i18n="tabNotifications">Notifications</span>
 <span class="count" id="side-notif-count">3</span>
 </button>
 </aside>
@@ -1550,17 +1581,17 @@ margin-top: 24px;
 <!-- HOME -->
 <div class="tab-panel" id="tab-inicio">
 <div class="page-head">
-<span class="eyebrow">Your SMGO Journey</span>
-<h2 class="page-title">Hello, Caio</h2>
+<span class="eyebrow" data-i18n="journeyEyebrow">Your SMGO Journey</span>
+<h2 class="page-title" data-i18n="helloCaio">Hello, Caio</h2>
 <p class="page-sub" id="inicio-phrase">You are 80 points away from Specialist</p>
 </div>
 
 <div class="achievement" id="last-achievement">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>
 <div>
-<div class="ach-label">Latest achievement</div>
+<div class="ach-label" data-i18n="latestAch">Latest achievement</div>
 <div class="ach-name">Tour completed</div>
-<div class="muted">You explored the main screens of SMGO.</div>
+<div class="muted" data-i18n="tourDesc">You explored the main screens of SMGO.</div>
 </div>
 </div>
 
@@ -1576,53 +1607,60 @@ margin-top: 24px;
 
 <div class="grid-3">
 <div class="card">
-<div class="kpi-label">Points</div>
+<div class="kpi-label" data-i18n="kpiPoints">Points</div>
 <div class="kpi-value amber" id="kpi-points">320</div>
 <div class="kpi-cap">Total points in SMGO</div>
 </div>
 <div class="card">
-<div class="kpi-label">Streak</div>
+<div class="kpi-label" data-i18n="kpiStreak">Streak</div>
 <div class="kpi-value amber">5 days</div>
 <div class="kpi-cap">Consecutive days active</div>
 </div>
 <div class="card">
-<div class="kpi-label">Missions completed</div>
+<div class="kpi-label" data-i18n="kpiMissions">Missions completed</div>
 <div class="kpi-value" id="kpi-missions">1 of 6</div>
 <div class="kpi-cap">Complete tracks for your area</div>
 </div>
 </div>
 
+<div class="card podium-card" id="podium-card">
+<h3 data-i18n="top3Title">Top 3 this week</h3>
+<p class="sub" data-i18n="top3Sub">Live ranking by points</p>
+<div class="podium" id="podium"></div>
+<p class="pod-note" data-i18n="top3Note">Updated live as points are earned.</p>
+</div>
+
 <div class="grid-2">
 <div class="card">
-<h3>Next suggested mission</h3>
-<p class="sub">Highest priority mission available.</p>
+<h3 data-i18n="nextMissionTitle">Next suggested mission</h3>
+<p class="sub" data-i18n="nextMissionSub">Highest priority mission available.</p>
 <div id="next-mission-box"></div>
-<button class="btn" type="button" id="go-missions-btn" style="margin-top:12px;">Go to Missions</button>
+<button class="btn" type="button" id="go-missions-btn" style="margin-top:12px;" data-i18n="goMissions">Go to Missions</button>
 </div>
 <div class="card">
-<h3>Achievements</h3>
-<p class="sub">Badges unlocked and upcoming milestones.</p>
+<h3 data-i18n="badgesTitle">Badges</h3>
+<p class="sub" data-i18n="badgesSub">Badges unlocked and upcoming milestones.</p>
 <div class="grid-3 badge-grid" id="badge-grid" style="grid-template-columns:repeat(3,1fr);gap:10px;"></div>
 </div>
 </div>
 
 <div class="alert-box">
-<h3>Notice for your area</h3>
-<p>The go live of the Indicators module is scheduled for the 15th. Complete the Trip Scheduling track before that date.</p>
+<h3 data-i18n="noticeTitle">Notice for your area</h3>
+<p data-i18n="noticeText">The go live of the Indicators module is scheduled for the 15th. Complete the Trip Scheduling track before that date.</p>
 </div>
 </div>
 
 <!-- MISSIONS -->
 <div class="tab-panel hidden" id="tab-missoes">
 <div class="page-head">
-<span class="eyebrow">Adoption tracks</span>
-<h2 class="page-title">Missions</h2>
-<p class="page-sub">Complete missions to earn points and unlock new software tracks.</p>
+<span class="eyebrow" data-i18n="missEyebrow">Adoption tracks</span>
+<h2 class="page-title" data-i18n="tabMissions">Missions</h2>
+<p class="page-sub" data-i18n="missSub">Complete missions to earn points and unlock new software tracks.</p>
 </div>
 <div class="card">
 <div class="row-between" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-<div><h3>Your missions</h3><p class="sub" style="margin:0;">Completed: <strong id="mission-done-count">1</strong> of 6 · Available points in this list: <strong id="mission-points-left">255</strong></p></div>
-<span class="badge area">Area: Marketing</span>
+<div><h3 data-i18n="yourMissions">Your missions</h3><p class="sub" style="margin:0;"><span data-i18n="completedLbl">Completed</span>: <strong id="mission-done-count">1</strong> of 6 · <span data-i18n="availPts">Available points in this list</span>: <strong id="mission-points-left">255</strong></p></div>
+<span class="badge area"><span data-i18n="areaLbl">Area</span>: Marketing</span>
 </div>
 </div>
 <div id="missions-list"></div>
@@ -1631,70 +1669,70 @@ margin-top: 24px;
 <!-- RANKING -->
 <div class="tab-panel hidden" id="tab-ranking">
 <div class="page-head">
-<span class="eyebrow">Recognition</span>
-<h2 class="page-title">Ranking</h2>
-<p class="page-sub">See your standing among colleagues and adoption by area.</p>
+<span class="eyebrow" data-i18n="rankEyebrow">Recognition</span>
+<h2 class="page-title" data-i18n="tabRanking">Ranking</h2>
+<p class="page-sub" data-i18n="rankSub">See your standing among colleagues and adoption by area.</p>
 </div>
 <div class="tabs-row">
-<button class="tab-btn active" data-rank="individual" type="button">Individual</button>
-<button class="tab-btn" data-rank="area" type="button">By area</button>
+<button class="tab-btn active" data-rank="individual" type="button" data-i18n="rankIndividual">Individual</button>
+<button class="tab-btn" data-rank="area" type="button" data-i18n="rankArea">By area</button>
 </div>
 <div id="rank-individual" class="card">
-<h3>Individual ranking</h3>
-<p class="sub">Position recalculated as you earn points.</p>
+<h3 data-i18n="rankIndividual">Individual</h3>
+<p class="sub" data-i18n="rankIndSub">Position recalculated as you earn points.</p>
 <div id="rank-list"></div>
 </div>
 <div id="rank-area" class="card hidden">
-<h3>Area adoption</h3>
-<p class="sub">Percentage of SMGO adoption across each area.</p>
+<h3 data-i18n="areaAdoption">Area adoption</h3>
+<p class="sub" data-i18n="areaAdoptionSub">Percentage of SMGO adoption across each area.</p>
 <div id="area-bars"></div>
-<p class="caption-line">Area ranking rewards the team. Individual points are not used in performance reviews.</p>
+<p class="caption-line" data-i18n="rankFoot">Area ranking rewards the team. Individual points are not used in performance reviews.</p>
 </div>
 </div>
 
 <!-- Q&A -->
 <div class="tab-panel hidden" id="tab-duvidas">
 <div class="page-head">
-<span class="eyebrow">Peer support</span>
-<h2 class="page-title">Q&amp;A</h2>
-<p class="page-sub">Help colleagues, submit questions, and explore frequently asked questions.</p>
+<span class="eyebrow" data-i18n="qaEyebrow">Peer support</span>
+<h2 class="page-title" data-i18n="tabQa">Q&amp;A</h2>
+<p class="page-sub" data-i18n="qaSub">Help colleagues, submit questions, and explore frequently asked questions.</p>
 </div>
 
 <div class="card">
-<h3>Your area queue</h3>
-<p class="sub">Answer colleagues' questions and earn 50 points per answer.</p>
+<h3 data-i18n="queueTitle">Your area queue</h3>
+<p class="sub" data-i18n="queueSub">Answer colleagues' questions and earn 50 points per answer.</p>
 <div id="queue-list"></div>
 </div>
 
 <div class="card">
-<h3>Send your question</h3>
-<p class="sub">Your question goes to the super user of your area. If it is not resolved at first level, it becomes a Service Desk ticket.</p>
-<label class="field-label" for="doubt-input">Send your question</label>
-<textarea class="textarea" id="doubt-input" placeholder="e.g. How do I modify the departure time of an existing trip?"></textarea>
-<div class="helper">Write clearly. Your first submitted question awards 25 points.</div>
-<div style="margin-top:10px;"><button class="btn" type="button" id="send-doubt-btn">Send question</button></div>
-<h4 style="margin:18px 0 8px;font-size:14px;">My questions</h4>
+<h3 data-i18n="sendTitle">Send your question</h3>
+<p class="sub" data-i18n="sendSub">Your question goes to the super user of your area. If it is not resolved at first level, it becomes a Service Desk ticket.</p>
+<label class="field-label" for="doubt-input" data-i18n="sendLabel">Send your question</label>
+<textarea class="textarea" id="doubt-input" placeholder=""></textarea>
+<div class="helper" data-i18n="sendHelper">Write clearly. Your first submitted question awards 25 points.</div>
+<div style="margin-top:10px;"><button class="btn" type="button" id="send-doubt-btn" data-i18n="sendBtn">Send question</button></div>
+<h4 style="margin:18px 0 8px;font-size:14px;" data-i18n="mineTitle">My questions</h4>
 <div id="my-doubts"></div>
 </div>
 
 <div class="card">
-<h3>Frequently asked questions</h3>
-<p class="sub">Quick answers to common questions.</p>
+<h3 data-i18n="faqTitle">Frequently asked questions</h3>
+<p class="sub" data-i18n="faqSub">Quick answers to common questions.</p>
 <details class="faq" open>
-<summary>How do I sign in to SMGO?</summary>
-<p>Use the SPTrans corporate single sign-on. If you get an error, contact the super user of your area.</p>
+<summary data-i18n="faq1q">How do I sign in to SMGO?</summary>
+<p data-i18n="faq1a">Use the SPTrans corporate single sign-on. If you get an error, contact the super user of your area.</p>
 </details>
 <details class="faq">
-<summary>Where do I find the trip schedule?</summary>
-<p>In the Trip Scheduling module, Schedule tab.</p>
+<summary data-i18n="faq2q">Where do I find the trip schedule?</summary>
+<p data-i18n="faq2a">In the Trip Scheduling module, Schedule tab.</p>
 </details>
 <details class="faq">
-<summary>How do I open a Service Desk ticket?</summary>
-<p>Your question goes first to the super user of your area. If it is not resolved at first level, the ticket is opened automatically in the Service Desk.</p>
+<summary data-i18n="faq3q">How do I open a Service Desk ticket?</summary>
+<p data-i18n="faq3a">Your question goes first to the super user of your area. If it is not resolved at first level, the ticket is opened automatically in the Service Desk.</p>
 </details>
 <details class="faq">
-<summary>What changed in my process after the migration?</summary>
-<p>The process map is simpler. See the pocket guide in the quick content library.</p>
+<summary data-i18n="faq4q">What changed in my process after the migration?</summary>
+<p data-i18n="faq4a">The process map is simpler. See the pocket guide in the quick content library.</p>
 </details>
 </div>
 </div>
@@ -1702,15 +1740,15 @@ margin-top: 24px;
 <!-- NOTIFICATIONS -->
 <div class="tab-panel hidden" id="tab-notificacoes">
 <div class="page-head">
-<span class="eyebrow">Updates</span>
-<h2 class="page-title">Notifications</h2>
-<p class="page-sub">Stay up to date with news, reminders, and your area's activity.</p>
+<span class="eyebrow" data-i18n="notifEyebrow">Updates</span>
+<h2 class="page-title" data-i18n="tabNotifications">Notifications</h2>
+<p class="page-sub" data-i18n="notifSub">Stay up to date with news, reminders, and your area's activity.</p>
 </div>
 <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-<button class="btn ghost" type="button" id="mark-all-btn">Mark all as read</button>
-<button class="btn" type="button" id="push-sim-btn">Simulate push notification</button>
+<button class="btn ghost" type="button" id="mark-all-btn" data-i18n="markAll">Mark all as read</button>
+<button class="btn" type="button" id="push-sim-btn" data-i18n="simPush">Simulate push notification</button>
 </div>
-<p class="helper" style="margin-top:-6px;margin-bottom:14px;">In the live version notifications arrive through the mobile app.</p>
+<p class="helper" style="margin-top:-6px;margin-bottom:14px;" data-i18n="pushNote">In the live version notifications arrive through the mobile app.</p>
 <div id="notif-list"></div>
 </div>
 
@@ -1718,29 +1756,29 @@ margin-top: 24px;
 </div>
 
 <footer class="foot-band">
-Demo with fictional data. Evaluation version for the board. · December 2026
+<span data-i18n="footer">Demo with fictional data. Evaluation version for the board.</span> · <span data-i18n="footerDate">December 2026</span>
 </footer>
 
 <nav class="bottom-nav" aria-label="Bottom navigation">
 <button class="nav-item active" data-tab="inicio" type="button">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-<span>Home</span>
+<span data-i18n="tabHome">Home</span>
 </button>
 <button class="nav-item" data-tab="missoes" type="button">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-<span>Missions</span>
+<span data-i18n="tabMissions">Missions</span>
 </button>
 <button class="nav-item" data-tab="ranking" type="button">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg>
-<span>Ranking</span>
+<span data-i18n="tabRanking">Ranking</span>
 </button>
 <button class="nav-item" data-tab="duvidas" type="button">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-<span>Q&amp;A</span>
+<span data-i18n="tabQa">Q&amp;A</span>
 </button>
 <button class="nav-item" data-tab="notificacoes" type="button">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-<span>Notifs</span>
+<span data-i18n="tabNotifs">Notifs</span>
 <span class="count" id="mob-notif-count" style="position:absolute;top:2px;right:18%;background:#ef4444;color:#fff;font-size:10px;padding:0 5px;border-radius:9px;">3</span>
 </button>
 </nav>
@@ -1840,6 +1878,164 @@ streak7: '<svg class="badge-svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="
 topArea: '<svg class="badge-svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fef9c3" stroke="#a16207" stroke-width="2"/><path d="M24 12l3.5 7 7.5 1-5.5 5.4 1.3 7.6L24 29.5 17.2 33l1.3-7.6L13 20l7.5-1z" fill="#a16207"/></svg>'
 };
 
+/* ---------- Idioma ---------- */
+const I18N = {
+en: {
+loginTitle: "SMGO Missions", loginSub: "Engagement platform for adoption of the new software",
+username: "Username", password: "Password", signIn: "Sign in", autofill: "Autofill demo credentials",
+loginHint: "Demo: use the user CaioSoldi and the password HitachiSMGO",
+loginError: "Invalid username or password. Check your details and try again.",
+areaLegend: "Marketing, SPTrans", levels: ["Beginner", "Practitioner", "Specialist", "Ambassador"],
+pointsWord: "points", streakWord: "5-day streak", signOut: "Sign out",
+tabHome: "Home", tabMissions: "Missions", tabRanking: "Ranking", tabQa: "Q&A", tabNotifications: "Notifications", tabNotifs: "Notifs",
+notifications: "Notifications", userMenu: "User menu",
+journeyEyebrow: "Your SMGO Journey", helloCaio: "Hello, Caio",
+awayPts: "You are {n} points away from {lv}", nextLevel: "Next level: {lv}", topLevel: "You reached the highest level: Ambassador",
+kpiPoints: "Points", kpiStreak: "Streak", kpiMissions: "Missions completed", ofSix: "of 6",
+latestAch: "Latest achievement", tourDesc: "You explored the main screens of SMGO.",
+nextMissionTitle: "Next suggested mission", nextMissionSub: "Highest priority mission available.", goMissions: "Go to Missions",
+badgesTitle: "Badges", badgesSub: "Badges unlocked and upcoming milestones.",
+noticeTitle: "Notice for your area", noticeText: "The go live of the Indicators module is scheduled for the 15th. Complete the Trip Scheduling track before that date.",
+top3Title: "Top 3 this week", top3Sub: "Live ranking by points", top3Note: "Updated live as points are earned.", you: "You",
+missEyebrow: "Adoption tracks", missSub: "Complete missions to earn points and unlock new software tracks.",
+yourMissions: "Your missions", completedLbl: "Completed", availPts: "Available points in this list", areaLbl: "Area",
+completeMission: "Complete mission", completed: "Completed", available: "Available", locked: "Locked",
+unlockHint: "Complete Trip Scheduling to unlock", unlocked: "Unlocked",
+rankEyebrow: "Recognition", rankSub: "See your standing among colleagues and adoption by area.",
+rankIndividual: "Individual", rankArea: "By area", rankIndSub: "Position recalculated as you earn points.",
+areaAdoption: "Area adoption", areaAdoptionSub: "Percentage of SMGO adoption across each area.",
+rankFoot: "Area ranking rewards the team. Individual points are not used in performance reviews.", adoption: "adoption",
+qaEyebrow: "Peer support", qaSub: "Help colleagues, submit questions, and explore frequently asked questions.",
+queueTitle: "Your area queue", queueSub: "Answer colleagues' questions and earn 50 points per answer.",
+answer: "Answer", answered: "Answered", sendTitle: "Send your question",
+sendSub: "Your question goes to the super user of your area. If it is not resolved at first level, it becomes a Service Desk ticket.",
+sendLabel: "Send your question", sendHelper: "Write clearly. Your first submitted question awards 25 points.",
+sendBtn: "Send question", mineTitle: "My questions", mineWait: "Waiting for the super user of your area",
+faqTitle: "Frequently asked questions", faqSub: "Quick answers to common questions.",
+notifEyebrow: "Updates", notifSub: "Stay up to date with news, reminders, and your area's activity.",
+markAll: "Mark all as read", simPush: "Simulate push notification",
+pushNote: "In the live version notifications arrive through the mobile app.",
+footer: "Demo with fictional data. Evaluation version for the board.", footerDate: "December 2026",
+reachedSpec: "You reached Specialist", cont: "Continue",
+tag: "Area", ok: "Ok"
+},
+pt: {
+loginTitle: "Missões SMGO", loginSub: "Plataforma de engajamento para a adoção do novo software",
+username: "Usuário", password: "Senha", signIn: "Entrar", autofill: "Preencher automaticamente",
+loginHint: "Demonstração: use o usuário CaioSoldi e a senha HitachiSMGO",
+loginError: "Usuário ou senha inválidos. Verifique os dados e tente novamente.",
+areaLegend: "Marketing, SPTrans", levels: ["Iniciante", "Praticante", "Especialista", "Embaixador"],
+pointsWord: "pontos", streakWord: "5 dias seguidos", signOut: "Sair",
+tabHome: "Início", tabMissions: "Missões", tabRanking: "Ranking", tabQa: "Dúvidas", tabNotifications: "Notificações", tabNotifs: "Notifs",
+notifications: "Notificações", userMenu: "Menu do usuário",
+journeyEyebrow: "Sua jornada no SMGO", helloCaio: "Olá, Caio",
+awayPts: "Você está a {n} pontos de virar {lv}", nextLevel: "Próximo nível: {lv}", topLevel: "Você chegou ao nível mais alto: Embaixador",
+kpiPoints: "Pontos", kpiStreak: "Sequência", kpiMissions: "Missões concluídas", ofSix: "de 6",
+latestAch: "Última conquista", tourDesc: "Você explorou as telas principais do SMGO.",
+nextMissionTitle: "Próxima missão sugerida", nextMissionSub: "Missão de maior prioridade disponível.", goMissions: "Ir para missões",
+badgesTitle: "Selos", badgesSub: "Selos desbloqueados e próximas metas.",
+noticeTitle: "Aviso para a sua área", noticeText: "O go live do módulo de Indicadores está marcado para o dia 15. Conclua a trilha de Programação de Viagens antes dessa data.",
+top3Title: "Top 3 da semana", top3Sub: "Ranking ao vivo por pontos", top3Note: "Atualizado em tempo real conforme os pontos são conquistados.", you: "Você",
+missEyebrow: "Trilhas de adoção", missSub: "Conclua missões para ganhar pontos e liberar novas trilhas do software.",
+yourMissions: "Suas missões", completedLbl: "Concluídas", availPts: "Pontos disponíveis nesta lista", areaLbl: "Área",
+completeMission: "Concluir missão", completed: "Concluída", available: "Disponível", locked: "Bloqueada",
+unlockHint: "Conclua Programação de Viagens para liberar", unlocked: "Desbloqueado",
+rankEyebrow: "Reconhecimento", rankSub: "Veja sua posição entre os colegas e a adoção por área.",
+rankIndividual: "Individual", rankArea: "Por área", rankIndSub: "Posição recalculada conforme você ganha pontos.",
+areaAdoption: "Adoção por área", areaAdoptionSub: "Percentual de adoção do SMGO em cada área.",
+rankFoot: "Ranking por área valoriza o time. A pontuação individual não é usada em avaliação de desempenho.", adoption: "adoção",
+qaEyebrow: "Apoio entre pares", qaSub: "Ajude colegas, envie dúvidas e consulte as perguntas frequentes.",
+queueTitle: "Fila da sua área", queueSub: "Responda as dúvidas dos colegas e ganhe 50 pontos por resposta.",
+answer: "Responder", answered: "Respondida", sendTitle: "Envie sua dúvida",
+sendSub: "Sua dúvida vai para o super user da área. Se não for resolvida no primeiro nível, vira chamado no Service Desk.",
+sendLabel: "Envie sua dúvida", sendHelper: "Escreva com clareza. Sua primeira dúvida enviada vale 25 pontos.",
+sendBtn: "Enviar dúvida", mineTitle: "Minhas dúvidas", mineWait: "Aguardando super user da sua área",
+faqTitle: "Perguntas frequentes", faqSub: "Respostas rápidas para dúvidas comuns.",
+notifEyebrow: "Atualizações", notifSub: "Fique por dentro de novidades, lembretes e da atividade da sua área.",
+markAll: "Marcar todas como lidas", simPush: "Simular notificação push",
+pushNote: "Na versão real as notificações chegam pelo aplicativo no celular.",
+footer: "Demonstração com dados fictícios. Versão de avaliação para a diretoria.", footerDate: "Dezembro de 2026",
+reachedSpec: "Você subiu para Especialista", cont: "Continuar",
+tag: "Área", ok: "Ok"
+}
+};
+let lang = "en";
+const T = k => (I18N[lang][k] !== undefined ? I18N[lang][k] : I18N.en[k]);
+const fmtT = (k, vars) => Object.keys(vars).reduce((s, v) => s.replace("{" + v + "}", vars[v]), T(k));
+const AREA_PT = { Planning: "Planejamento", OCC: "OCC", Marketing: "Marketing", Contracts: "Contratos", Finance: "Financeiro", Onboarding: "Onboarding", Support: "Suporte", Governance: "Governança" };
+const areaName = a => (lang === "pt" && AREA_PT[a]) ? AREA_PT[a] : a;
+const MISSION_PT = {
+1: ["Tour pelo SMGO em 3 minutos", "Conheça as telas principais do novo software."],
+2: ["Assistir ao vídeo de Programação de Viagens", "Vídeo de 2 minutos sobre o novo fluxo de viagens."],
+3: ["Registrar uma dúvida na fila da sua área", "Use a aba Dúvidas para enviar sua pergunta."],
+4: ["Responder a dúvida de um colega", "Ajude alguém da sua área com o que você já aprendeu."],
+5: ["Concluir o módulo de Indicadores", "Trilha de KPIs do SMGO."],
+6: ["Participar da reunião semanal de alinhamento", "Reunião de 30 minutos com os super users da sua área."]
+};
+const MISSION_EN = {
+1: ["SMGO tour in 3 minutes", "Get to know the main screens of the new software."],
+2: ["Watch the Trip Scheduling video", "A 2-minute video on the new trip flow."],
+3: ["Submit a question to your area queue", "Use the Q&A tab to send your question."],
+4: ["Answer a colleague's question", "Help someone in your area with what you have already learned."],
+5: ["Complete the Indicators module", "The SMGO KPI track."],
+6: ["Join the weekly alignment meeting", "A 30-minute meeting with the super users of your area."]
+};
+const QA_PT = {
+q1: ["Como faço para corrigir uma viagem já programada?", "Bruno Lima"],
+q2: ["Onde encontro o relatório de viagens por linha?", "Ana Costa"]
+};
+const QA_EN = {
+q1: ["How do I correct a trip that has already been scheduled?", "Bruno Lima"],
+q2: ["Where can I find the trip report by line?", "Ana Costa"]
+};
+const NOTIF_PT = {
+n1: ["Nova missão disponível", "Assistir ao vídeo de Programação de Viagens vale 30 pontos.", "há 5 minutos"],
+n2: ["Lembrete de go live", "O módulo de Indicadores entra no ar no dia 15.", "há 2 horas"],
+n3: ["Sua área subiu no ranking", "Marketing está em 3º lugar com 66 por cento de adoção.", "ontem"]
+};
+const NOTIF_EN = {
+n1: ["New mission available", "Watching the Trip Scheduling video is worth 30 points.", "5 minutes ago"],
+n2: ["Go live reminder", "The Indicators module goes live on the 15th.", "2 hours ago"],
+n3: ["Your area moved up in the ranking", "Marketing is in 3rd place with 66 per cent adoption.", "yesterday"]
+};
+const FAQ_PT = [
+["Como faço o login no SMGO?", "Use o login único corporativo da SPTrans. Em caso de erro, acione o super user da sua área."],
+["Onde encontro o cronograma de viagens?", "No módulo de Programação de Viagens, aba Cronograma."],
+["Como abrir um chamado no Service Desk?", "Sua dúvida vai primeiro para o super user da área. Se não for resolvida no primeiro nível, o chamado é aberto automaticamente no Service Desk."],
+["O que mudou no meu processo depois da migração?", "O mapa de processo foi simplificado. Consulte o guia de bolso na biblioteca de conteúdo rápido."]
+];
+const FAQ_EN = [
+["How do I sign in to SMGO?", "Use the SPTrans corporate single sign-on. If you get an error, contact the super user of your area."],
+["Where do I find the trip schedule?", "In the Trip Scheduling module, Schedule tab."],
+["How do I open a Service Desk ticket?", "Your question goes first to the super user of your area. If it is not resolved at first level, the ticket is opened automatically in the Service Desk."],
+["What changed in my process after the migration?", "The process map is simpler. See the pocket guide in the quick content library."]
+];
+const BADGE_PT = { first: "Primeiro acesso", tour: "Tour completo", firstAnswer: "Primeira dúvida resolvida", ten: "Dez dúvidas respondidas", streak7: "Sequência de 7 dias", topArea: "Área com maior adoção do mês" };
+const BADGE_EN = { first: "First login", tour: "Tour completed", firstAnswer: "First question answered", ten: "Ten questions answered", streak7: "7-day streak", topArea: "Area with highest adoption of the month" };
+const LEVEL_NAME_IDX = { Beginner: 0, Practitioner: 1, Specialist: 2, Ambassador: 3 };
+const lvName = name => T("levels")[LEVEL_NAME_IDX[name]] || name;
+
+function applyStaticI18n() {
+document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
+document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", T(el.dataset.i18nAria)));
+document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+$("login-user").placeholder = lang === "pt" ? "Seu usuário corporativo" : "Your corporate username";
+$("login-pass").placeholder = lang === "pt" ? "Sua senha" : "Your password";
+$("doubt-input").placeholder = lang === "pt" ? "ex.: Como altero o horário de saída de uma viagem existente?" : "e.g. How do I modify the departure time of an existing trip?";
+$("transition-overlay").querySelector("div:last-child").textContent = lang === "pt" ? "Carregando painel..." : "Loading dashboard...";
+}
+function setLang(l) {
+lang = l;
+applyStaticI18n();
+renderAll();
+renderMissions();
+renderRanking();
+renderDoubts();
+renderNotifications();
+renderPodium();
+}
+
 /* ---------- Utilitários ---------- */
 function esc(s) {
 return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1881,8 +2077,9 @@ function missionsDone() { return state.missions.filter(m => m.status === "done")
 /* ---------- Render: cabeçalho ---------- */
 function renderHeader() {
 const lv = levelOf(state.points).name;
-$("hdr-level").textContent = lv;
-$("hdr-points").textContent = state.points + " points";
+$("hdr-level").textContent = lvName(lv);
+$("hdr-points").textContent = state.points + " " + T("pointsWord");
+$("hdr-streak").textContent = T("streakWord");
 $("kpi-points").textContent = state.points;
 $("kpi-missions").textContent = missionsDone() + " of " + state.missions.length;
 $("mission-done-count").textContent = missionsDone();
@@ -1894,30 +2091,52 @@ $("mission-points-left").textContent = pending;
 function renderInicio() {
 const lv = levelOf(state.points);
 const next = LEVELS[LEVELS.indexOf(lv) + 1];
-const span = next ? next.min - lv.min : 0;
-const pct = next ? Math.min(100, Math.round(((state.points - lv.min) / (next.min - lv.min)) * 100)) : 100;
 const basePct = Math.round((state.points / 800) * 100);
 $("level-bar").style.width = Math.min(100, basePct) + "%";
 $("inicio-phrase").textContent = next
-? "You are " + (next.min - state.points) + " points away from " + next.name
-: "You reached the highest level: Ambassador";
+? fmtT("awayPts", { n: next.min - state.points, lv: lvName(next.name) })
+: T("topLevel");
 
 const nextM = state.missions.filter(m => m.status === "available").sort((a, b) => b.points - a.points)[0];
 $("next-mission-box").innerHTML = nextM
-? '<strong>' + esc(nextM.title) + '</strong><div class="muted" style="margin-top:4px;">' + esc(nextM.desc) + '</div><div style="margin-top:6px;"><span class="points">+' + nextM.points + ' points</span></div>'
-: '<div class="empty">All available missions have been completed.</div>';
+? '<strong>' + esc(MISSION_TXT(nextM)[0]) + '</strong><div class="muted" style="margin-top:4px;">' + esc(MISSION_TXT(nextM)[1]) + '</div><div style="margin-top:6px;"><span class="points">+' + nextM.points + ' ' + T("pointsWord") + '</span></div>'
+: '<div class="empty">' + (lang === "pt" ? "Todas as missões disponíveis foram concluídas." : "All available missions have been completed.") + '</div>';
 
 $("last-achievement").querySelector(".ach-name").textContent = state.lastAchievement;
 renderBadges();
+renderPodium();
+}
+
+function MISSION_TXT(m) { return (lang === "pt" ? MISSION_PT : MISSION_EN)[m.id]; }
+
+function renderPodium(animName) {
+const list = state.ranking.slice().sort((a, b) => b.points - a.points).slice(0, 3);
+const order = [list[1], list[0], list[2]];
+const cls = ["p2", "p1", "p3"];
+const medal = ["black", "red", "black"];
+const nums = [2, 1, 3];
+$("podium").innerHTML = order.map((r, i) => {
+if (!r) return "";
+const isMe = r.me;
+const cl = "pod-col " + cls[i] + (isMe ? " me" : "") + (isMe && animName ? " pop" : "");
+return '<div class="' + cl + '">' +
+'<div class="pod-medal ' + medal[i] + '">' + nums[i] + '</div>' +
+'<div class="pod-name">' + esc(r.name) + '</div>' +
+'<div class="pod-area">' + esc(areaName(r.area)) + '</div>' +
+'<div class="pod-pts">' + r.points + ' ' + T("pointsWord") + '</div>' +
+(isMe ? '<span class="pod-you">' + T("you") + '</span>' : '') +
+'</div>';
+}).join("");
 }
 
 function renderBadges() {
 $("badge-grid").innerHTML = state.badges.map(b => {
 const cls = b.unlocked ? "unlocked" : "locked";
 const svg = BADGE_SVG[b.id] || "";
+const name = (lang === "pt" ? BADGE_PT : BADGE_EN)[b.id] || b.name;
 return '<div class="badge-card ' + cls + '">' + svg +
-'<div class="badge-name">' + esc(b.name) + '</div>' +
-'<div class="badge-state">' + (b.unlocked ? "Unlocked" : "Locked") + '</div></div>';
+'<div class="badge-name">' + esc(name) + '</div>' +
+'<div class="badge-state">' + (b.unlocked ? T("unlocked") : T("locked")) + '</div></div>';
 }).join("");
 }
 
@@ -1934,24 +2153,25 @@ function renderMissions(animId, animType) {
 $("missions-list").innerHTML = state.missions.map(m => {
 let cls = "mission " + m.status;
 if (m.id === animId) cls += animType === "unlock" ? " unlock-anim" : " done-anim";
+const txt = MISSION_TXT(m);
 let badge, action;
 if (m.status === "done") {
-badge = '<span class="badge" style="background:#0c0c0c;color:#ffffff;">Completed</span>';
+badge = '<span class="badge" style="background:#0c0c0c;color:#ffffff;">' + T("completed") + '</span>';
 action = '';
 } else if (m.status === "available") {
-badge = '<span class="badge avail">Available</span>';
-action = '<button class="btn small" type="button" data-complete="' + m.id + '">Complete mission</button>';
+badge = '<span class="badge avail">' + T("available") + '</span>';
+action = '<button class="btn small" type="button" data-complete="' + m.id + '">' + T("completeMission") + '</button>';
 } else {
-badge = '<span class="badge locked">Locked</span>';
-action = '<span class="helper" style="margin:0;display:inline-flex;align-items:center;gap:4px;">' + ICONS.lock + ' Complete Trip Scheduling to unlock</span>';
+badge = '<span class="badge locked">' + T("locked") + '</span>';
+action = '<span class="helper" style="margin:0;display:inline-flex;align-items:center;gap:4px;">' + ICONS.lock + ' ' + T("unlockHint") + '</span>';
 }
 return '<div class="' + cls + '">' +
 '<div class="mission-icon">' + missionIcon(m) + '</div>' +
 '<div class="mission-body">' +
-'<h4 class="mission-title">' + esc(m.title) + '</h4>' +
-'<p class="mission-desc">' + esc(m.desc) + '</p>' +
-'<div class="mission-meta"><span class="badge area">' + esc(m.area) + '</span>' +
-'<span class="points">' + m.points + ' points</span>' + badge + '</div>' +
+'<h4 class="mission-title">' + esc(txt[0]) + '</h4>' +
+'<p class="mission-desc">' + esc(txt[1]) + '</p>' +
+'<div class="mission-meta"><span class="badge area">' + esc(areaName(m.area)) + '</span>' +
+'<span class="points">' + m.points + ' ' + T("pointsWord") + '</span>' + badge + '</div>' +
 '</div>' +
 '<div class="mission-action">' + action + '</div></div>';
 }).join("");
@@ -1962,6 +2182,7 @@ const m = state.missions.find(x => x.id === id);
 if (!m || m.status !== "available") return;
 m.status = "done";
 addPoints(m.points);
+renderPodium("pop");
 state.lastAchievement = m.title.length > 30 ? "Mission: " + m.title.slice(0, 30) + "…" : "Mission: " + m.title;
 pushNotification("Mission completed", "You completed \"" + m.title + "\" and earned " + m.points + " points.", "check");
 let unlockedId = null;
@@ -1985,12 +2206,12 @@ const sorted = state.ranking.slice().sort((a, b) => b.points - a.points);
 $("rank-list").innerHTML = sorted.map((r, i) =>
 '<div class="rank-row' + (r.me ? " me" : "") + '" style="' + (r.me ? 'background:#fdeef0;border-left:4px solid var(--accent);' : '') + '">' +
 '<div class="rank-pos">' + (i + 1) + '</div>' +
-'<div class="rank-name">' + esc(r.name) + (r.me ? ' <span class="badge avail" style="background:#cc0022;color:#fff;">You</span>' : '') +
-'<small>' + esc(r.area) + '</small></div>' +
-'<div class="points">' + r.points + ' pts</div></div>'
+'<div class="rank-name">' + esc(r.name) + (r.me ? ' <span class="badge avail" style="background:#cc0022;color:#fff;">' + T("you") + '</span>' : '') +
+'<small>' + esc(areaName(r.area)) + '</small></div>' +
+'<div class="points">' + r.points + ' ' + (lang === "pt" ? "pts" : "pts") + '</div></div>'
 ).join("");
 $("area-bars").innerHTML = state.areas.map(a => {
-return '<div class="bar-row"><div class="bar-head"><span>' + esc(a.name) + '</span><span>' + a.pct + '%</span></div>' +
+return '<div class="bar-row"><div class="bar-head"><span>' + esc(areaName(a.name)) + '</span><span>' + a.pct + '%</span></div>' +
 '<div class="bar-track"><div class="bar-fill" style="width:' + a.pct + '%;background:var(--accent);"></div></div></div>';
 }).join("");
 }
@@ -1998,16 +2219,17 @@ return '<div class="bar-row"><div class="bar-head"><span>' + esc(a.name) + '</sp
 /* ---------- Render: Q&A ---------- */
 function renderDoubts() {
 $("queue-list").innerHTML = state.queue.map(q => {
+const txt = (lang === "pt" ? QA_PT : QA_EN)[q.id];
 if (q.answered) {
-return '<div class="question answered"><div><div class="q-title">' + esc(q.q) + '</div><div class="q-meta">' + esc(q.author) + ' · ' + esc(q.area) + '</div></div><span class="status-pill ok">Answered</span></div>';
+return '<div class="question answered"><div><div class="q-title">' + esc(txt[0]) + '</div><div class="q-meta">' + esc(txt[1]) + ' · ' + esc(areaName(q.area)) + '</div></div><span class="status-pill ok">' + T("answered") + '</span></div>';
 }
-return '<div class="question"><div><div class="q-title">' + esc(q.q) + '</div><div class="q-meta">' + esc(q.author) + ' · ' + esc(q.area) + '</div></div>' +
-'<button class="btn small" type="button" data-answer="' + q.id + '">Answer</button></div>';
-}).join("") || '<div class="empty">No questions in the queue right now.</div>';
+return '<div class="question"><div><div class="q-title">' + esc(txt[0]) + '</div><div class="q-meta">' + esc(txt[1]) + ' · ' + esc(areaName(q.area)) + '</div></div>' +
+'<button class="btn small" type="button" data-answer="' + q.id + '">' + T("answer") + '</button></div>';
+}).join("") || '<div class="empty">' + (lang === "pt" ? "Nenhuma dúvida na fila no momento." : "No questions in the queue right now.") + '</div>';
 
 $("my-doubts").innerHTML = state.doubtsSent.length
-? state.doubtsSent.map(d => '<div class="question"><div><div class="q-title">' + esc(d.text) + '</div><div class="q-meta">Submitted on ' + esc(d.date) + '</div></div><span class="status-pill">Waiting for the super user of your area</span></div>').join("")
-: '<div class="empty">You have not submitted any questions yet.</div>';
+? state.doubtsSent.map(d => '<div class="question"><div><div class="q-title">' + esc(d.text) + '</div><div class="q-meta">' + (lang === "pt" ? "Enviada em " : "Submitted on ") + esc(d.date) + '</div></div><span class="status-pill">' + T("mineWait") + '</span></div>').join("")
+: '<div class="empty">' + (lang === "pt" ? "Você ainda não enviou dúvidas." : "You have not submitted any questions yet.") + '</div>';
 }
 
 function answerQuestion(id) {
@@ -2045,11 +2267,16 @@ function renderNotifications() {
 const icons = { mission: ["", ICONS.mission], alert: ["amber", ICONS.alert], rank: ["green", ICONS.rank], check: ["green", ICONS.check] };
 $("notif-list").innerHTML = state.notifications.map(n => {
 const [cls, svg] = icons[n.icon] || icons.mission;
+const pt = lang === "pt";
+const tr = (pt ? NOTIF_PT : NOTIF_EN)[n.id];
+const title = tr ? tr[0] : n.title;
+const text = tr ? tr[1] : n.text;
+const time = tr ? tr[2] : n.time;
 return '<div class="notif' + (n.unread ? " unread" : "") + '">' +
 '<div class="notif-icon ' + cls + '">' + svg + '</div>' +
-'<div style="flex:1;min-width:0;"><div class="notif-title">' + esc(n.title) + '</div>' +
-'<div class="notif-text">' + esc(n.text) + '</div>' +
-'<div class="notif-time">' + esc(n.time) + '</div></div>' +
+'<div style="flex:1;min-width:0;"><div class="notif-title">' + esc(title) + '</div>' +
+'<div class="notif-text">' + esc(text) + '</div>' +
+'<div class="notif-time">' + esc(time) + '</div></div>' +
 (n.unread ? '<span class="notif-dot"></span>' : '') + '</div>';
 }).join("");
 }
@@ -2072,9 +2299,9 @@ const wrap = document.createElement("div");
 wrap.className = "modal-backdrop";
 wrap.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="lvl-title">' +
 '<div class="modal-star">' + ICONS.star + '</div>' +
-'<h2 id="lvl-title">You reached Specialist</h2>' +
-'<p>Your score reached ' + state.points + ' points. Keep completing missions to reach Ambassador level.</p>' +
-'<button class="btn" type="button" id="lvl-continue">Continue</button></div>';
+'<h2 id="lvl-title">' + T("reachedSpec") + '</h2>' +
+'<p>' + state.points + ' ' + T("pointsWord") + '</p>' +
+'<button class="btn" type="button" id="lvl-continue">' + T("cont") + '</button></div>';
 document.body.appendChild(wrap);
 $("lvl-continue").addEventListener("click", () => wrap.remove());
 }
@@ -2095,6 +2322,7 @@ $("rank-area").classList.toggle("hidden", name !== "area");
 
 /* ---------- Ciclo de renderização ---------- */
 function renderAll() {
+applyStaticI18n();
 renderHeader();
 renderInicio();
 renderMissions();
@@ -2171,6 +2399,9 @@ document.querySelectorAll(".nav-item[data-tab]").forEach(b => {
 b.addEventListener("click", () => showTab(b.dataset.tab));
 });
 $("go-missions-btn").addEventListener("click", () => showTab("missoes"));
+document.querySelectorAll(".lang-switch button").forEach(b => {
+b.addEventListener("click", () => setLang(b.dataset.lang));
+});
 
 $("bell-btn").addEventListener("click", () => showTab("notificacoes"));
 $("menu-btn").addEventListener("click", e => {
